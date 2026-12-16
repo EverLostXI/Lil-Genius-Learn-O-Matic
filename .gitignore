@@ -1,0 +1,6 @@
+# Local CBMT profiles and rolling backups
+saves/
+save.json
+cbmt-backup-*.json
+CBMT-切换前备份-*.json
+碳基模型训练平台-完整备份-*.json

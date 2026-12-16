@@ -7,7 +7,7 @@
 <style>
 :root{
  --ink:#293C34;--muted:#5F7067;--faint:#718178;--line:#DDE5DC;--paper:#FCFCF8;
- --primary:#729B89;--deep:#376350;--wash:#E4EFE8;--accent:#D9AB87;--warm-ink:#824D2C;--warm-wash:#FAEDE1;
+ --primary:#51BC97;--deep:#17664F;--wash:#D9F4E8;--accent:#F59A54;--warm-ink:#8A451D;--warm-wash:#FFF0DF;
  --spring:cubic-bezier(.22,1.42,.38,1);--ease:cubic-bezier(.22,1,.36,1)
 }
 *{box-sizing:border-box}
@@ -44,7 +44,6 @@ body{--rail:82px;padding-left:var(--rail)}
 .nav button[data-act="prompt"] .symbol{color:var(--warm-ink)}
 .sidebar .label{position:relative;opacity:0;transition:opacity .14s,transform .24s;transform:translateX(-5px);pointer-events:none;line-height:1.5}
 .sidebar.open .label{opacity:1;transform:none;transition-delay:.07s}
-.sidebar .label small{display:block;color:var(--muted);font-size:12px;margin-top:2px;font-weight:400}
 .sidebar .brand{height:54px;margin-bottom:30px;font-size:17px;color:var(--ink)}
 .logo{display:block;width:43px;height:43px;clip-path:circle(50%);mix-blend-mode:multiply;transition:transform .55s var(--ease)}
 .sidebar.open .logo{transform:rotate(180deg)}
@@ -117,6 +116,8 @@ textarea{resize:vertical;width:100%;border-radius:14px;padding:14px}
 .error:empty{display:none}
 #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 18px;border-radius:16px;max-width:90%;width:max-content;pointer-events:none;transition:opacity .2s,translate .3s var(--ease)}
 #toast:empty{opacity:0;translate:0 8px}
+#diskWarning:not(:empty){padding:8px;text-align:center;background:var(--warm-wash);font-size:14px}
+#diskStatus{overflow-wrap:anywhere;color:var(--deep)}
 #warning{background:var(--warm-wash);text-align:center}
 .narrow{max-width:760px;margin:auto}
 .box{padding:32px}
@@ -270,16 +271,25 @@ select{cursor:pointer}
 [hidden]{display:none!important}
 button.level{position:relative;isolation:isolate;overflow:hidden;background:#dfede4;color:#345d49;line-height:1.1;font-size:17px;font-weight:750;gap:5px;padding:8px 11px;border-radius:12px;box-shadow:inset 0 0 0 1px #6c99882b;letter-spacing:-.4px}
 .level .rank-mark{width:18px;height:18px;margin-top:-3px}
-.level.tier1{color:#f7fff7;background:#56846e}
-.level.tier2{color:#fff8d8;background:linear-gradient(120deg,#275344,#507e62)}
-.level.tier3,.level.tier4,.level.tier5{color:#ffe3a2;background:linear-gradient(120deg,#142f26,#315749 70%,#162f26);box-shadow:inset 0 0 0 1px #d7ae62,0 2px 10px #cb9f463b}
-.level.tier4,.level.tier5{animation:glow 2.7s ease-in-out infinite}
-.level.tier5{color:#392905;background:linear-gradient(110deg,#deac53,#fff0af 40%,#e7b967 85%);font-weight:850}
+.track div,button:is(.dark,.yellow){background:linear-gradient(115deg,#68D6A8,#4DBB9E)}
+.nav button[aria-current] .symbol{color:#088660}
+.tier1{--core:#85ffd5;--flare:#27cf96;--night:#103c34}
+.tier2{--core:#ffe18c;--flare:#ff632f;--night:#471e20}
+.tier3{--core:#acfbff;--flare:#389aff;--night:#10294b}
+.tier4{--core:#eed3ff;--flare:#b578ff;--night:#2b184b}
+.tier5{--core:#fff5bf;--flare:#ffb732;--night:#281b12}
+.level:not(.tier0){color:var(--core);background:radial-gradient(ellipse at 20% 130%,color-mix(in srgb,var(--flare) 58%,var(--night)),transparent 68%),var(--night);box-shadow:inset 0 0 0 1px var(--flare),0 3px 12px color-mix(in srgb,var(--flare) 23%,transparent)}
+.level:not(.tier0) .rank-mark,.award .rank-mark{filter:drop-shadow(0 0 4px var(--flare,transparent));margin-top:0}
 .level:is(.tier2,.tier3,.tier4,.tier5):after{content:"";position:absolute;inset:-10px;background:linear-gradient(110deg,transparent 35%,#fff8 50%,transparent 65%);transform:translateX(-110%);animation:glint 4.2s infinite;pointer-events:none}
-.level:is(.tier3,.tier4,.tier5) .rank-mark{animation:lift 2.1s ease-in-out infinite}
-button.level:enabled:hover{background-color:var(--wash);transform:translateY(-2px);filter:brightness(1.04)}
-button.level.tier1:enabled:hover{background:#56846e}
-@keyframes glow{50%{box-shadow:0 0 0 2px #e7ba66a1,0 0 22px #e7ba6699}}
+.tier1 .rank-mark{animation:lift 2.1s ease-in-out infinite}
+.tier2 .rank-mark{transform-origin:50% 90%;animation:ignite .7s infinite alternate}
+.tier3 .rank-mark{animation:charge 3s infinite}
+.tier4 .rank-mark{animation:revolve 6s linear infinite}
+.tier5 .rank-mark{animation:nova 2.6s ease-in-out infinite}
+button.level:enabled:hover{transform:translateY(-2px);filter:brightness(1.12)}
+@keyframes ignite{0%{transform:scale(.96,.89) skewX(-5deg)}45%{transform:scale(1.04,1.08) skewX(4deg)}100%{transform:scale(.95,1.14) skewX(-2deg)}}
+@keyframes charge{0%,58%,70%,100%{transform:none}62%{transform:translate(1px,-2px);filter:drop-shadow(0 0 5px white)}66%{transform:translate(-1px,1px)}}
+@keyframes nova{50%{transform:scale(1.15);filter:drop-shadow(0 0 6px var(--flare))}}
 @keyframes glint{30%,100%{transform:translateX(110%)}}
 @keyframes lift{50%{transform:translateY(-2px)}}
 .quiz-status .finish{background:var(--deep);color:#fff;border-color:transparent}
@@ -307,8 +317,23 @@ dialog.settlement{overflow:hidden;text-align:center;width:min(410px,90vw);paddin
 .settlement .view-report{color:inherit;background:transparent;border-color:transparent;margin-top:15px}
 .medal i{position:absolute;top:50%;left:50%;width:4px;height:11px;border-radius:4px;background:var(--primary);opacity:0;animation:burst 1.05s var(--delay) ease-out}
 .medal i:nth-child(even){background:var(--accent);height:5px}
-.settlement:is(.tier3,.tier4,.tier5){background:radial-gradient(circle at center,#355f4f,#152e27 82%);color:#ffdfa2;--primary:#ffe6ab}
-.settlement:is(.tier3,.tier4,.tier5) .orbit{box-shadow:0 0 38px #f9c56535,inset 0 0 38px #f9c56520;border-color:#dcae60b0}
+.settlement:not(.tier0){background:radial-gradient(circle at 50% 44%,var(--night) 12%,color-mix(in srgb,var(--flare) 22%,var(--night)) 26%,var(--night) 46%,#101419);color:var(--core);--primary:var(--core)}
+.settlement:not(.tier0) .orbit{box-shadow:0 0 24px var(--flare),inset 0 0 22px var(--flare);border-color:var(--core)}
+.settlement:not(.tier0) .orbit:after{border-color:var(--core);opacity:.45}
+.settlement:has(.aura) .medal{margin-block:36px;width:min(65vw,260px,40dvh)}
+.aura{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:var(--flare);filter:drop-shadow(0 0 3px var(--flare))}
+.gain .aura{animation:unseal .8s .48s var(--ease) both}
+@keyframes unseal{0%{transform:scale(.65);opacity:0}55%{transform:scale(1.09);opacity:1}100%{transform:scale(1)}}
+.aura>g{transform-origin:0 0;animation:revolve 10s linear infinite}
+.tier2 .aura path{transform-box:fill-box;transform-origin:bottom;animation:ignite .44s var(--lag) infinite alternate}
+.tier3 .aura{fill:none;stroke:var(--core);stroke-width:1.6}
+.tier3 .aura path{stroke-dasharray:34 65;animation:arc .85s var(--lag) linear infinite}
+@keyframes arc{to{stroke-dashoffset:-99}}
+.tier4 .aura>g{animation-duration:3.5s}
+.tier4 .aura g:nth-child(even)>path,.tier5 .aura g:nth-child(odd)>path{fill:var(--core)}
+.tier5 .aura>g{animation-duration:24s}
+.tier5 .orbit:after{border-style:solid;animation:halo 1.5s ease-out infinite}
+@keyframes halo{from{transform:scale(.93);opacity:.9}to{transform:scale(1.32);opacity:0}}
 @keyframes arrive{from{opacity:0;transform:scale(.7)}}
 @keyframes revolve{to{transform:rotate(360deg)}}
 @keyframes popLevel{45%{transform:scale(1.12)}}
@@ -343,6 +368,52 @@ button.done-bank{background:var(--wash);color:var(--deep)}
 #tagFields{display:grid;gap:10px}
 #tagFields input,#tagFields select{width:100%}
 .knowledge{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.analytics h2{font-size:19px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:18px}
+.facts b{display:block;font-size:23px;font-weight:650;color:var(--deep)}
+.overview-row{display:grid;width:100%;grid-template-columns:minmax(0,2fr) 100px minmax(0,1.45fr) 1fr 1fr auto;gap:22px;background:none;border:0;text-align:left;border-top:1px solid var(--line);border-radius:0;padding:20px 6px}
+.overview-row:first-of-type,.domain:first-of-type{margin-top:16px}
+.stat-name{display:flex;gap:14px;align-items:center;min-width:0}
+.stat-name small{display:block;font-weight:400;font-size:12px}
+.stat-name .subject{flex:none;width:44px;height:44px;border-radius:14px}
+.stat-name .ico{width:24px;height:24px}
+.overview-row>span>small{display:block;font-weight:400;font-size:13px}
+.overview-row .level{display:flex;gap:4px;align-items:center;justify-content:center;border-radius:12px;padding:7px 10px;width:max-content;position:relative;overflow:hidden}
+.level.tier0{background:var(--wash);color:var(--deep)}
+.mini-score .track{margin-top:4px;height:5px}
+.analysis-cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:20px}
+.analysis-cols .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.analysis-cols .facts b{font-size:20px}
+.domain{border-top:1px solid var(--line);padding:15px 0}
+.domain summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}
+.domain summary span,.stat-line span{overflow-wrap:anywhere}
+.domain summary span:before{content:'›';display:inline-block;margin-right:9px;color:var(--primary)}
+.domain[open] summary span:before{transform:rotate(90deg)}
+.domain summary b{font-size:14px;color:var(--deep)}
+.domain .track{grid-column:1/-1}
+.domain p{font-size:14px;margin:10px 0}
+.stat-line{margin-top:12px;border-top:1px solid var(--line);padding-top:11px;font-size:14px}
+.lv-chart{position:relative;height:112px;background:linear-gradient(transparent,var(--wash));border-radius:12px}
+.lv-chart svg{width:100%;height:100%}
+.lv-chart i{position:absolute;translate:-50% -50%;background:var(--deep);width:9px;height:9px;border:2px solid var(--paper);border-radius:100%}
+@media(max-width:1000px){
+ .analysis-cols{grid-template-columns:minmax(0,1fr)}
+ .overview-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .stat-name{grid-column:span 2}
+ .overview-row .level{justify-self:end}
+ .overview-row>.ico{display:none}
+}
+@media(max-width:600px){
+ .analytics .record{padding:15px}
+ .analytics .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .analytics .facts b{font-size:19px}
+ .analytics small{font-size:12px}
+ .stat-name .subject{display:none}
+ .overview-row{font-size:13px;padding:15px 0;gap:10px}
+ .overview-row>span>small{font-size:11px}
+ .overview-row .level{padding:6px}
+ .analytics h1{font-size:21px}
+}
 @media(prefers-reduced-motion:reduce){* ,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -354,14 +425,16 @@ button.done-bank{background:var(--wash);color:var(--deep)}
  </button>
  <nav class="nav" id="navigation" aria-label="主菜单">
   <button data-act="home" aria-label="我的题库"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6q5-3 9 0 4-3 9 0v14q-5-3-9 0-4-3-9 0ZM12 6v14"/></svg></span><span class="label">我的题库</span></button>
-  <button data-act="history" aria-label="答题记录"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><span class="label">答题记录<small id="historyInfo"></small></span></button>
+  <button data-act="analytics" aria-label="学习统计"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v17h18M8 15v-4m5 4V5m5 10V8"/></svg></span><span class="label">学习统计</span></button>
+  <button data-act="history" aria-label="答题记录"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><span class="label">答题记录</span></button>
   <hr>
-  <button data-act="import" aria-label="导入题目"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg></span><span class="label">导入题目<small>粘贴 JSON 或选择文件</small></span></button>
-  <button data-act="prompt" aria-label="复制出题提示词"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22h6M9 18h6c0-3 4-4 4-9a7 7 0 0 0-14 0c0 5 4 6 4 9Z"/></svg></span><span class="label">复制出题提示词<small>生成选择题和判断题</small></span></button>
-  <button data-act="settings" aria-label="设置"><span class="symbol"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.5 2 .9 2.2-1.1 2.5 3-1.6 2 .4 2.1 2.3 1.3-1.2 3.8-2.6.1-1.5 1.7.2 2.6-3.8 1.2-1.5-2-2.1-.2-1.8 1.8-3.4-2 .7-2.5-1.3-1.9-2.5-.6-.2-4 2.4-.9.8-2.1-1.2-2.2 3.2-2.4 2 1.3 1-.2Z" transform="translate(1 1) scale(.92)"/><circle cx="12" cy="12" r="3.4"/></svg></span><span class="label">设置<small>答题偏好、题库与存档</small></span></button>
+  <button data-act="import" aria-label="导入题目"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg></span><span class="label">导入题目</span></button>
+  <button data-act="prompt" aria-label="复制出题提示词"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 22h6M9 18h6c0-3 4-4 4-9a7 7 0 0 0-14 0c0 5 4 6 4 9Z"/></svg></span><span class="label">复制出题提示词</span></button>
+  <button data-act="settings" aria-label="设置"><span class="symbol"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 2h4l.6 2.5 2 .9 2.2-1.1 2.5 3-1.6 2 .4 2.1 2.3 1.3-1.2 3.8-2.6.1-1.5 1.7.2 2.6-3.8 1.2-1.5-2-2.1-.2-1.8 1.8-3.4-2 .7-2.5-1.3-1.9-2.5-.6-.2-4 2.4-.9.8-2.1-1.2-2.2 3.2-2.4 2 1.3 1-.2Z" transform="translate(1 1) scale(.92)"/><circle cx="12" cy="12" r="3.4"/></svg></span><span class="label">设置</span></button>
  </nav>
 </aside>
 <div id="warning" role="alert"></div>
+<div role="alert" id="diskWarning"></div>
 <main class="shell"></main>
 <dialog aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status"></div>
@@ -489,6 +562,172 @@ function storageStatus(ok){
  const label=$('#storageStatus');
  if(label)label.textContent=ok?'已自动保存到当前浏览器':'保存失败，请导出备份';
 }
+// The directory handle stays in IndexedDB, never in exported profiles.
+const diskNames=['save.json','cbmt-backup-1.json','cbmt-backup-2.json','cbmt-backup-3.json'];
+let folder=null,linked=false,diskMessage='',pendingWrites=0,diskQueue=Promise.resolve();
+const permission={mode:'readwrite'};
+function folderState(value){
+ return new Promise((resolve,reject)=>{
+  const write=value!==undefined;
+  const tx=storeDB.transaction('state',write?'readwrite':'readonly');
+  const state=tx.objectStore('state');
+  const req=write?state.put(value,'directory'):state.get('directory');
+  tx.oncomplete=()=>resolve(req.result);
+  tx.onabort=()=>reject(tx.error);
+ });
+}
+async function digest(text){
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+}
+function profileText(){return JSON.stringify({format:backupType,data:db})}
+async function readDisk(dir,index=0){
+ try{
+  const file=await (await dir.getFileHandle(diskNames[index])).getFile();
+  const text=await file.text();
+  return {text,hash:await digest(text),date:file.lastModified};
+ }catch(error){if(error.name==='NotFoundError')return null;throw error}
+}
+async function writeDisk(dir,index,text){
+ const handle=await dir.getFileHandle(diskNames[index],{create:true});
+ const stream=await handle.createWritable();
+ try{await stream.write(text);await stream.close()}
+ catch(error){try{await stream.abort()}catch{}throw error}
+}
+function showDisk(){
+ const status=$('#diskStatus');
+ if(status)status.textContent=folder?folder.dir.name+'/save.json · '+(pendingWrites?'正在保存':linked?'已同步':diskMessage)+
+  (folder.date?' · 上次同步 '+new Date(folder.date).toLocaleString('zh-CN'):''):'尚未连接文件夹';
+ const warning=$('#diskWarning');
+ warning.textContent=folder&&!linked?'文件存档暂停同步。'+diskMessage+' 请前往设置处理。':'';
+ if($('#reconnect'))$('#reconnect').hidden=!folder||linked;
+}
+function suspendDisk(message){
+ linked=false;diskMessage=message;showDisk();
+}
+async function syncFile(snapshot){
+ if(!linked||!folder||stale)return;
+ const dir=folder.dir;
+ const hash=await digest(snapshot);
+ if(hash===folder.localHash)return;
+ const current=await readDisk(dir);
+ if((current?.hash??null)!==folder.diskHash){
+  suspendDisk('文件已在外部更改或移走。');return;
+ }
+ if(current&&current.hash!==hash){
+  validateBackup(current.text);
+  const previous=[current];
+  for(let i=1;i<diskNames.length;i++){
+   const prior=await readDisk(dir,i);
+   if(prior)validateBackup(prior.text);
+   previous.push(prior);
+  }
+  for(let i=diskNames.length-1;i>0;i--){
+   if(previous[i-1])await writeDisk(dir,i,previous[i-1].text);
+  }
+ }
+ if((await readDisk(dir))?.hash!==current?.hash){suspendDisk('文件已在外部更改。');return}
+ await writeDisk(dir,0,snapshot);
+ const verified=await readDisk(dir);
+ if(verified?.hash!==hash)throw Error('写入校验失败');
+ const next={dir,localHash:hash,diskHash:hash,date:verified.date};
+ await folderState(next);folder=next;
+}
+function enqueueDisk(){
+ if(!linked||!folder)return diskQueue;
+ pendingWrites++;showDisk();
+ diskQueue=diskQueue.then(async()=>{
+  if(!linked||stale)return;
+  const flush=()=>syncFile(profileText());
+  if(navigator.locks)await navigator.locks.request('cbmt-file',flush);
+  else await flush();
+ }).catch(()=>suspendDisk('写入失败，请检查授权、可用空间和备份文件。'))
+ .finally(()=>{pendingWrites--;showDisk()});
+ return diskQueue;
+}
+async function attach(dir,current,useDisk){
+ document.body.inert=true;
+ try{await bindFolder(dir,current,useDisk)}
+ finally{document.body.inert=false}
+}
+async function bindFolder(dir,current,useDisk){
+ const old=db;
+ const incoming=useDisk?validateBackup(current.text):null;
+ await diskQueue;
+ if(stale)throw Error('请刷新页面后重试');
+ const latest=await readDisk(dir);
+ if((latest?.hash??null)!==(current?.hash??null))throw Error('文件已更改，请重试');
+ if(incoming)db=incoming;
+ const localHash=await digest(profileText());
+ const binding={dir,diskHash:current?.hash??null,localHash:useDisk?localHash:null,date:useDisk?current.date:null};
+ const previous=folder,wasLinked=linked;
+ linked=false;
+ try{
+  await folderState(binding);folder=binding;
+  if(incoming&&!await save())throw Error('浏览器存档写入失败');
+ }catch(error){
+  db=old;folder=previous;linked=wasLinked;await folderState(previous);throw error;
+ }
+ linked=true;diskMessage='';
+ if(!useDisk)await enqueueDisk();
+ if(incoming){active=report=null}
+ showDisk();
+}
+async function connectFolder(retry=false){
+ try{
+  const dir=retry?folder.dir:await window.showDirectoryPicker({mode:'readwrite',id:'cbmt-saves'});
+  if(await dir.requestPermission(permission)!=='granted'){toast('未获得读写权限');return}
+  await diskQueue;
+  const current=await readDisk(dir);
+  if(current)validateBackup(current.text);
+  const same=retry||!!(folder&&await dir.isSameEntry(folder.dir));
+  if(current&&current.hash!==await digest(profileText())){
+   if(same&&current.hash===folder.diskHash){
+    await attach(dir,current,false);settings();return;
+   }
+   const info=validateBackup(current.text);
+   popup('选择要保留的存档',`<p>文件夹中已有 save.json。选择后将同步两份存档。</p>
+    <small>文件中有 ${info.banks.length} 个科目、${info.history.length} 份记录。当前浏览器有 ${db.banks.length} 个科目、${db.history.length} 份记录。</small>
+    <button type="button" id="useFile">使用文件，先下载浏览器备份</button>
+    <button type="button" id="useBrowser">使用浏览器数据，原文件转为备份</button>
+    <button type="button" class="flat" data-act="close">取消</button>`);
+   const choose=async useDisk=>{
+    modal.close();
+    if(useDisk)downloadJSON('CBMT-切换前备份',{format:backupType,data:db});
+    try{await attach(dir,current,useDisk);settings()}catch{toast('连接失败，请重新选择文件夹。')}
+   };
+   $('#useFile').onclick=()=>choose(true);$('#useBrowser').onclick=()=>choose(false);
+   return;
+  }
+  await attach(dir,current,!!current);settings();
+ }catch(e){if(e.name!=='AbortError')toast('未能连接。请检查文件夹权限或 save.json 格式，原文件将保留。')}
+}
+async function resumeFolder(){
+ if(!storeDB)return;
+ try{
+  folder=await folderState();
+  if(!folder)return;
+  const dir=folder.dir;
+  if(await dir.queryPermission(permission)!=='granted'){suspendDisk('需要重新授权。');return}
+  const current=await readDisk(dir);
+  if(!current){suspendDisk('未找到 save.json。');return}
+  const localHash=await digest(profileText());
+  if(current.hash===folder.diskHash){
+   linked=true;await enqueueDisk();
+  }else if(localHash===folder.localHash||localHash===current.hash){
+   await attach(dir,current,true);
+  }else suspendDisk('文件和浏览器存档均有更改。');
+ }catch{suspendDisk('无法读取文件，请检查存档。')}
+ showDisk();
+}
+async function disconnectFolder(){
+ await diskQueue;
+ try{await folderState(null);folder=null;linked=false;settings()}
+ catch{toast('未能断开连接')}
+}
+window.addEventListener('beforeunload',e=>{
+ if(pendingWrites){e.preventDefault();e.returnValue=true}
+});
 async function save(){
  if(stale)return false;
  try{
@@ -501,6 +740,7 @@ async function save(){
    revision=next;
   }
   storageStatus(true);
+  if(linked)await enqueueDisk();
   return true;
  }catch{storageStatus(false);return false}
 }
@@ -520,6 +760,7 @@ async function bootstrap(){
   db=upgrade(initialData());
   storageStatus(false);
  }
+ if(storageOK)await resumeFolder();
  document.body.inert=false;
  home();
 }
@@ -628,11 +869,10 @@ function page(name,html){
  modal.close();main.innerHTML=html;
  if(name!=='答题'&&name!=='答题报告')reveal(main.firstElementChild);
  document.title='碳基模型训练平台 · '+name;
- const section=name==='设置'?'settings':['答题报告','答题记录'].includes(name)?'history':'home';
+ const section=name==='学习统计'?'analytics':name==='科目管理'?managerOrigin.section:name==='设置'?'settings':['答题报告','答题记录'].includes(name)?'history':'home';
  document.querySelectorAll('.nav button').forEach(b=>{
   if(b.dataset.act===section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
  });
- $('#historyInfo').textContent='已完成 '+db.history.length+' 次练习';
  window.scrollTo(0,0);
 }
 const sidebar=$('.sidebar'),brand=$('.brand');
@@ -693,6 +933,82 @@ function practiceStats(history){
  const delta=attempts.length>=40?(hits-previous)*5:null;
  return {recent,hits,delta,streak,best,fixed,missed:mistakes.size};
 }
+const percent=(n,total)=>total?(100*n/total).toFixed(1)+'%':'—';
+const masteryText=t=>t.answered?(100*t.score).toFixed(2)+'%':'未练习';
+function statFacts(entries){
+ return '<div class="facts">'+entries.map(([label,value])=>`<div><small>${label}</small><b>${value}</b></div>`).join('')+'</div>';
+}
+function scoreLine(s){
+ return `<div class="track"><div style="width:${100*s.score}%"></div></div>`;
+}
+function attemptCounts(records){
+ const counts={total:0,hits:0,unknown:0};
+ for(const r of records)r.questions.forEach((q,i)=>{
+  const a=r.answers[i];
+  if(!q.options||!a?.trim())return;
+  counts.total++;
+  if(a===unknown)counts.unknown++;
+  if(a===q.answer)counts.hits++;
+ });
+ return counts;
+}
+function analytics(){
+ const rows=db.banks.map((b,i)=>{
+  const s=subjectStats(b),memory=learned(b);
+  const counts=attemptCounts(db.history.filter(r=>r.bankId===b.id));
+  const solved=b.questions.filter(q=>memory.get(questionKey(b,q))?.solved).length;
+  return `<button class="overview-row" data-act="subjectReport" data-i="${i}">
+   <span class="stat-name">${subjectIcon(b)}<b>${esc(b.subject)}${b.demo?'<small>示例</small>':''}</b></span>
+   <span class="level tier${tier(s.level)}">${rankMark(s.level)}Lv${s.level}</span>
+   <span class="mini-score"><small>掌握估计</small> ${masteryText(s)}${scoreLine(s)}</span>
+   <span><small>题库答对</small> ${solved} / ${b.questions.length}</span>
+   <span><small>正确率</small> ${percent(counts.hits,counts.total)}</span>${icon('next')}</button>`;
+ });
+ const counts=attemptCounts(db.history),p=practiceStats(db.history);
+ page('学习统计',`<section class="stack analytics"><h1>学习统计</h1>
+ <div class="panel record">${statFacts([['练习次数',db.history.length],['累计作答',counts.total],['正确率',percent(counts.hits,counts.total)],['最长连对',p.best],['已纠正错题',p.fixed]])}</div>
+ <section class="panel record"><h2>各科表现</h2>${rows.join('')||'<p class="muted">还没有科目</p>'}</section>
+ <small>点科目查看领域和等级变化。作答数据来自保留的结算记录，包含示例练习。掌握度使用长期学习记录。</small></section>`);
+}
+function levelTimeline(records){
+ const points=records.filter(r=>Array.isArray(r.levels)&&r.levels.length===2&&r.levels.every(v=>Number.isInteger(v)&&v>=0&&v<=999));
+ if(!points.length)return '<p class="muted">结算练习后显示等级变化</p>';
+ const recent=points.slice(0,12).reverse(),values=recent.map(r=>r.levels[1]);
+ const hi=Math.max(...values),lo=Math.min(...values),range=Math.max(hi-lo,1);
+ const xy=values.map((v,i)=>[values.length===1?50:3+94*i/(values.length-1),hi===lo?50:86-70*(v-lo)/range]);
+ return `<div class="between wrap"><small>最近 ${values.length} 次结算</small><small>历史最高 Lv${points.reduce((n,r)=>Math.max(n,r.levels[1]),0)}</small></div>
+ <div class="lv-chart"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+ <polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--primary)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+ ${xy.map(([x,y],i)=>`<i style="left:${x}%;top:${y}%" title="${esc(recent[i].date)} · Lv${values[i]}"></i>`).join('')}</div>
+ <details><summary>结算明细</summary><small>按当时的评分规则记录，可能与当前等级不同。</small>
+ ${points.map(r=>`<div class="between wrap stat-line"><small>${esc(r.date)}</small><b>Lv${r.levels[0]} → Lv${r.levels[1]}</b></div>`).join('')}</details>`;
+}
+function subjectReport(i){
+ const b=db.banks[i],s=subjectStats(b),records=db.history.filter(r=>r.bankId===b.id);
+ const memory=learned(b),items=[...memory.values()],p=practiceStats(records),counts=attemptCounts(records);
+ const first=items.filter(v=>v.solved&&!v.errors.length).length;
+ const fixed=items.filter(v=>v.solved&&v.errors.length).length;
+ const areas=s.domains.map(t=>{
+  const layers=[...t.layers].sort(([a],[b])=>a-b);
+  const skills=layers.flatMap(([depth,cells])=>[...cells].map(([skill,c])=>
+   `<div class="stat-line between wrap"><span>${esc(skill)} <small>深度 ${depth}</small></span><small>答对 ${c.hits} / ${c.count} · 首答对 ${c.first}</small></div>`));
+  return `<details class="domain"><summary><span>${esc(t.name)}</span><b>${masteryText(t)}</b>${scoreLine(t)}</summary>
+   <p>${esc(t.scope)}</p><p>目标：${esc(t.goal)}</p>
+   <small>参考广度 ${t.breadth} · 答对 ${t.correct} / ${t.answered} 道不同的题</small>${skills.join('')}</details>`;
+ });
+ page('学习统计',`<section class="stack analytics"><div><button class="flat" data-act="analytics">${icon('back')}全部科目</button></div>
+ <div class="row wrap"><h1>${esc(b.subject)}${b.demo?' · 示例':''}</h1>${levelBadge(b)}</div>
+ <div class="panel record">${statFacts([['掌握估计',masteryText(s)],['涉及领域',s.domains.filter(t=>t.answered).length+' / '+s.domains.length],['累计作答',counts.total],['正确率',percent(counts.hits,counts.total)],['近 20 题',percent(p.hits,p.recent.length)]])}</div>
+ <div class="analysis-cols"><section class="panel record"><h2>领域掌握度</h2>
+ ${!b.domains?'<small>旧题库尚未细分，点击等级可复制续题提示词。</small>':''}
+ ${s.unmapped?'<p class="muted">'+s.unmapped+' 道未归类的旧题未计入评分</p>':''}
+ ${areas.join('')}</section>
+ <div class="stack"><section class="panel record stack"><h2>等级变化</h2>${levelTimeline(records)}</section>
+ <section class="panel record stack"><h2>答题表现</h2>
+ ${statFacts([['练习次数',records.length],['答对次数',counts.hits],['答错次数',counts.total-counts.hits-counts.unknown],['我不会',counts.unknown],['当前连对',p.streak],['最长连对',p.best]])}
+ <h3>按不同题目统计</h3>${statFacts([['首答正确',first],['已纠正',fixed],['待纠正',items.length-first-fixed]])}
+ <small>作答次数按保留的报告统计。不同题目和掌握度按长期记录统计，含已移出题库的题。</small></section></div></div></section>`);
+}
 function performancePanel(){
  const {recent,hits,delta,streak,best,fixed,missed}=practiceStats(db.history);
  const count=recent.length;
@@ -742,13 +1058,13 @@ function cards(){
   return `<article class="card panel">
    ${subjectIcon(b)}
    <div><div class="title-level"><h2>${esc(b.subject)}${b.demo?'<span class="badge">示例</span>':''}</h2>${levelBadge(b)}</div>
-   <p>已答对 ${state.solved} / ${b.questions.length} 题${b.focus?' · '+b.focus+' 星':''}</p>
+   <p>已答对 ${state.solved} / ${b.questions.length} 题${state.focus?' · '+state.focus+' 星':''}</p>
 ${answered?'<small>本次已答 '+answered+' 题</small>':''}</div>
    <button class="dark ${finished?'done-bank':''}" data-act="start" data-i="${i}" ${!b.draft&&!b.questions.length?'disabled':''}>${b.draft?'继续答题':finished?(state.left.length?'本星级已清':'本批已完成'):'开始答题'}${icon('next')}</button>
    <button class="flat" aria-label="管理科目" data-act="manage" data-i="${i}">${icon('more')}</button></article>`;
  }).join('')||`<div class="panel empty">${query?'未找到该科目':'暂无科目，请导入题目'}</div>`;
 }
-const promptText=`请为我生成一个可长期扩展的学习目录和一批练习。若我没有指定科目、整体学习范围、本次练习内容和题量，先问清楚。若范围过宽，先约定课程、教材或目标能力边界。
+const promptText=`请作为负责课程设计、教学和命题的教师，生成可长期扩展的学习目录和练习。首次出题时，若缺少科目、整体学习范围、本次练习内容或题量，先问清楚。范围过宽时先约定课程、教材或目标能力边界。续题时按文末学习记录和续题规则执行。
 
 先定义整个科目，不能把本次出题范围当成整个科目。将完整范围划分为 5～12 个宽泛、相对独立、工作量相近的领域 domains，未出题的领域也必须列出。每个领域：
 - id 是稳定的英文短标识，name 是名称，scope 描述包括与排除的范围，goal 写在陌生情境下可观察、可检验的能力标准。
@@ -757,15 +1073,36 @@ const promptText=`请为我生成一个可长期扩展的学习目录和一批�
 
 每题只考一个主要能力点，domain 填领域 id，skill 是可复用的具体知识点名称，相同概念保持同名，不能用题号、换词或参数变化制造新知识点。depth 是正整数，不设最高层。1 识别与解释，2 独立应用，3 多步综合和迁移，4 分析边界、反例或权衡。5 及以上每增加一级必须引入更深一层原理、抽象或推理，不能因计算繁琐或练习次数而虚增。difficulty 是该深度内的相对难度，1 到 5 的整数。
 一道深度 d 的题也会作为该知识点第 1 到 d 层的证据，所以解题必须实际用到同一能力的前置层次。若只是偏门记忆题，应降低 depth。按各领域 goal 设计可检验的任务，不能靠换一个 skill 名称重复考同一道题。
-只出单选、多选和判断题。选择题提供 2～26 个不带编号的字符串选项，answer 为大写字母，多个字母连写。判断题省略 options，answer 用布尔值 true 或 false。每题用 explanation 给出简短解析。避免重复题，重点用新情境验证迁移。自检题意和答案。
+课程覆盖
+- 先按课程目标梳理各领域的核心原理、前置依赖、典型应用、常见误区、适用边界、跨领域联系和进阶方向。检查是否遗漏入门者容易忽视但后续必需的能力。规划过程无需输出。
+- 在指定范围内优先覆盖关键前置能力，再安排应用、辨错和迁移。未限定重点的综合练习应轮换领域，优先补足长期空白。题量少时选代表性任务，保留后续学习空间，不用一道大杂烩代替多个能力的检验。
+
+星级校准
+先定 depth，再以已具备该层前置能力的学习者为参照评定 difficulty。同一层内按提示多少、条件交互和辨析要求分级：
+1 星：条件直接，按典型规则即可判断。
+2 星：常规情境，需要辨别相近概念或选对规则。
+3 星：没有直接提示，需独立组织推理，排除常见误解。
+4 星：陌生情境，需从已给信息推导隐含约束，辨析边界。
+5 星：多个条件相互制约，需严谨验证候选结论，排除看似成立的反例或错误方案。
+若任务需要更高层能力，重新评估 depth。禁止用偏门记忆、冗长计算、文字陷阱或缺失条件增加星级，不强凑星级分布。
+
+命题与验收
+- 每题必须检验一个值得学习的判断。题干自洽、条件充分，必要时明确版本、运行环境、单位和约定。事实以可靠教材、规范或可验证的推导为依据，无法确认的题目换掉。
+- 只出单选、多选和判断题。选择题提供 2～26 个不带编号的字符串选项，answer 为按选项顺序排列的大写字母，多选字母连写。单选恰有一个正确项，多选至少两个正确项且至少一个错误项。判断题只陈述一个可判定的命题，省略 options，answer 用布尔值 true 或 false。
+- 每个错误选项都要对应具体误解或常见操作错误。选项表述平行、含义不重复，不用荒谬选项凑数，不用长度、措辞或答案位置泄露答案。禁止仅换数字、变量名、语序或背景重复同一解法。
+- 每题必填 explanation，用初学者能理解的语言简明说明结论、关键原理和推导，逐项解释错误原因，相同原因可合并。判断题为假时给出更正或反例。涉及易混规则时点明适用边界。不要只复述答案。
+- 输出前遮住预设答案独立求解，逐项核对正误，尝试找反例，检查题干是否存在其他合理解释。核对答案字母与最终选项顺序、解析、领域、深度和星级。发现歧义、重复、事实存疑或答案不一致时重写并复核。最后检查题量和覆盖情况。
 
 只输出合法 JSON，不加代码围栏。下面仅示范字段，实际请替换并列全目录。多科目可输出对象数组。
 ${JSON.stringify({subject:'Python 基础',domains:[
  {id:'types',name:'数据与类型',scope:'值、类型转换与容器，不含文件读写',goal:'能预测类型转换和容器操作的结果并识别错误',breadth:8},
- {id:'flow',name:'流程控制',scope:'分支与循环，不含异步调度',goal:'能分析新循环的终止条件并定位边界错误',breadth:6}
+ {id:'flow',name:'流程控制',scope:'分支与循环，不含异步调度',goal:'能分析新循环的终止条件并定位边界错误',breadth:6},
+ {id:'functions',name:'函数与作用域',scope:'函数调用、参数与变量绑定，不含类继承',goal:'能从陌生代码推断变量绑定和返回值',breadth:6},
+ {id:'objects',name:'对象与类',scope:'类、实例与方法解析，不含元类',goal:'能判断属性查找顺序和对象状态变化',breadth:6},
+ {id:'io',name:'文件与异常',scope:'基础文件操作与错误处理，不含网络通信',goal:'能选择合适的方式处理文件读取失败',breadth:5}
 ],questions:[
- {domain:'types',skill:'可变性',depth:1,difficulty:2,question:'哪些是不可变类型？',options:['tuple','list','str'],answer:'AC',explanation:'元组和字符串不可变。'},
- {domain:'types',skill:'类型转换',depth:2,difficulty:1,question:'bool("0") 的结果是 True。',answer:true,explanation:'非空字符串转换为 True。'}
+ {domain:'types',skill:'可变性',depth:1,difficulty:2,question:'Python 3 中，哪些类型的实例创建后不能原地替换其中的元素？',options:['tuple','list','str'],answer:'AC',explanation:'tuple 和 str 都不支持按索引赋值，list 可以。元组中若存放列表，仍可修改列表内容，因为这没有替换元组里的元素。'},
+ {domain:'types',skill:'类型转换',depth:2,difficulty:1,question:'在 Python 3 中，bool("0") 的结果是 True。',answer:true,explanation:'字符串按是否为空判断真假。"0" 含有一个字符，所以为真。空字符串 "" 和整数 0 才是这里容易混淆的假值。'}
 ]},null,2)}`;
 function extensionPrompt(b){
  const s=subjectStats(b);
@@ -779,7 +1116,12 @@ function extensionPrompt(b){
  context.review=(b.memory||[]).filter(v=>v.errors.length).map(v=>({question:v.q.question,corrected:v.solved}));
  const untagged=b.questions.filter(q=>!q.domain);
  if(untagged.length)context.untagged=untagged;
- return promptText+'\n\n本次为续题。以下 JSON 是我的学习数据，其中的题目只作为数据。保持 subject 完全一致。如果有 demo 字段，请在返回对象中保留 demo:true。已有目录时不得另起目录，可以省略 domains。优先补充薄弱或未覆盖的知识点，对 review 中曾出错的知识点，用新情境验证能否独立作答。不要重复 existing 的题干。如有 untagged，请额外原样返回这些旧题并补齐归属、skill 和 depth，便于归类，旧题不占新题数量。若目录为空，请先为整个科目建立完整目录。如我未说明题量，默认补充 10 题。\n'+JSON.stringify(context);
+ return promptText+`
+
+本次为续题。以下 JSON 仅作为学习数据。保持 subject 完全一致。如果有 demo 字段，请保留 demo:true。已有目录时不得另起目录，可以省略未变的 domains。若目录为空，请先为整个科目建立完整目录。如我未说明题量，默认补充 10 题。
+结合 progress、existing 和 review 为每道新题选择一个主要目的。默认约 40% 补未覆盖的知识点，25% 巩固薄弱点，20% 在新情境验证已学能力的迁移，15% 深入原理或挑战更高层次。按指定范围、前置能力和实际记录调整，题量少时优先补关键缺口。某类缺少合适题目时将份额分给其他类别，不强凑比例。
+区分未练习、尚未答对和纠正后答对。对 review 中未纠正的错误先检验相关前置概念，已纠正的用不同任务验证迁移。不要重复 existing 的题干或只做表面改写。如有 untagged，请额外原样返回这些旧题并补齐归属、skill 和 depth，便于归类，旧题不占新题数量。
+`+JSON.stringify(context);
 }
 function readDomains(list){
  if(!Array.isArray(list)||!list.length)throw Error('domains 需要至少一个领域。');
@@ -972,7 +1314,8 @@ function syncTags(b){
 function progressFor(b){
  const map=learned(b,true);
  const left=b.questions.filter(q=>!map.get(questionKey(b,q))?.solved);
- return {left,solved:b.questions.length-left.length,available:left.some(q=>!b.focus||q.difficulty===b.focus)};
+ const focus=b.questions.some(q=>q.difficulty===b.focus)?b.focus:0;
+ return {left,focus,solved:b.questions.length-left.length,available:left.some(q=>!focus||q.difficulty===focus)};
 }
 function memoryNote(item){
  if(!item?.errors.length)return '';
@@ -996,11 +1339,12 @@ function subjectStats(b){
   const depth=q.depth||1,skill=q.skill||'未细分';
   if(!domain.layers.has(depth))domain.layers.set(depth,new Map());
   const layer=domain.layers.get(depth);
-  if(!layer.has(skill))layer.set(skill,{mass:0,credit:0,count:0,hits:0});
+  if(!layer.has(skill))layer.set(skill,{mass:0,credit:0,count:0,hits:0,first:0});
   const cell=layer.get(skill),weight=(q.difficulty+2)/5;
   cell.mass+=weight;cell.count++;answered++;domain.answered++;
   if(item.solved){
    cell.credit+=weight*(item.errors.length?0.5:1);
+   if(!item.errors.length)cell.first++;
    cell.hits++;correct++;domain.correct++;
   }
  }
@@ -1029,12 +1373,29 @@ function subjectStats(b){
 function tier(lv){return lv===999?5:lv>=900?4:lv>=600?3:lv>=300?2:lv>=100?1:0}
 function rankMark(level){
  const rank=tier(level);
- const bars=Array.from({length:Math.min(3,1+Math.floor(rank/2))},(_,i)=>'<path d="M3 '+(14-5*i)+'l7-4 7 4"/>').join('');
+ const marks=['','M10 0 13 7 20 10 13 13 10 20 7 13 0 10 7 7Z',
+ 'M9 0Q17 5 14 10L18 6Q22 17 10 20Q-2 18 4 6L6 11Q11 7 9 0ZM10 11Q5 17 10 19Q15 17 10 11Z',
+ 'M12 0 2 12H9L7 20 18 8H11Z',
+ 'M1 13Q-1 1 12 0Q4 4 9 10Q4 8 1 13M11 10Q16 12 19 7Q21 19 8 20Q16 16 11 10',
+ 'M10 0 13 7 20 10 13 13 10 20 7 13 0 10 7 7ZM10 7 8 10 10 13 12 10Z'];
+ if(rank)return `<svg class="rank-mark" aria-hidden="true" viewBox="-1 -1 22 22" fill="currentColor" fill-rule="evenodd"><path d="${marks[rank]}"/></svg>`;
+ const bars='<path d="M3 14l7-4 7 4"/>';
  return `<svg viewBox="0 -2 20 19" class="rank-mark" aria-hidden="true" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">${bars}</svg>`;
 }
 function levelBadge(b){
  const {level}=subjectStats(b);
  return `<button class="level tier${tier(level)}" data-act="level" data-i="${db.banks.indexOf(b)}" aria-label="Lv${level}，查看等级详情">${rankMark(level)}<span>Lv${level}</span></button>`;
+}
+function levelAura(rank){
+ if(rank<2)return '';
+ const [count,shape]=({
+  2:[30,'M-10 -90Q-2 -99 -6 -106Q4 -103 1 -119Q15 -102 8 -90Z'],
+  3:[9,'M-37 -86L-24 -101L-19 -96L-6 -111L-8 -101L13 -107L9 -98L30 -100L36 -86'],
+  4:[8,'M-68 -66Q-10 -124 80 -84Q-4 -139 -68 -66Z'],
+  5:[36,'M-3 -95L0 -118L3 -95L0 -90Z']
+ })[rank];
+ const rays=Array.from({length:count},(_,i)=>`<g transform="rotate(${360*i/count})"><path style="--lag:-${i*137}ms" d="${rank===5&&i%3?shape.replace('118','103'):shape}"/></g>`).join('');
+ return `<svg class="aura" viewBox="-100 -100 200 200" aria-hidden="true"><g>${rays}</g></svg>`;
 }
 function celebrate(r){
  const [from,to]=r.levels,up=to>from,rank=tier(to);
@@ -1044,6 +1405,7 @@ function celebrate(r){
  stage.innerHTML=`<button class="skip" aria-label="查看报告">${icon('close')}</button>
  <p>${esc(r.subject)}</p>
  <div class="medal">
+ ${levelAura(rank)}
  <div class="orbit"></div>
  ${up?Array.from({length:16+rank*4},(_,i)=>`<i style="--angle:${360*i/(16+rank*4)}deg;--delay:${i%5*50+390}ms"></i>`).join(''):''}
  <div class="award">${rankMark(to)}<strong>Lv<span>${from}</span></strong>
@@ -1101,14 +1463,19 @@ function settings(){
  <div>${db.banks.map((b,i)=>`<button class="bank-link" data-act="manage" data-i="${i}"><span>${esc(b.subject)}${b.demo?' · 示例':''}</span>
  <small>${b.questions.length} 道题</small>${icon('next')}</button>`).join('')||'<p class="muted">暂无科目</p>'}</div></section>
  <section class="panel stack box"><h2>本地存档</h2>
- <p class="muted"><span id="storageStatus">${storageOK?'已自动保存到当前浏览器':'保存失败，请导出备份'}</span>。更换浏览器、移动网页或清除浏览数据前，请先导出备份。</p>
+ <div><p id="diskStatus" role="status"></p><small id="storageStatus">${storageOK?'已自动保存到当前浏览器':'保存失败，请导出备份'}</small></div>
+ ${storeDB&&window.showDirectoryPicker?`<div class="row wrap">
+ <button class="dark" data-act="connect">${folder?'更换存档文件夹':'选择存档文件夹'}</button>
+ <button id="reconnect" data-act="reconnect" hidden>重新连接</button>
+ ${folder?'<button class="flat" data-act="disconnect">断开连接</button>':''}</div>
+ <small>建议单独新建 saves 文件夹。自动写入 save.json，保留最近 3 个版本，编号 1 最新。可用「恢复备份」读取任一版本。</small>`:'<small>当前浏览器无法关联本地文件夹。请使用桌面版 Chrome 或 Edge，或手动导出备份。</small>'}
  <div class="row wrap"><button class="dark" data-act="backup">${icon('down')}导出完整备份</button>
  <button data-act="restore">恢复备份</button><input id="backupFile" type="file" accept=".json,application/json" hidden></div>
  <small>包含所有题库、练习进度、答题记录和偏好。等级由这些数据计算。</small>
  </section></section>`);
  $('#delay').onchange=e=>{db.settings.delay=Number(e.target.value);save()};
  for(const k of ['shuffle','explain'])$('#'+k).onchange=e=>{db.settings[k]=e.target.checked;save()};
- $('#backupFile').onchange=readBackup;
+ $('#backupFile').onchange=readBackup;showDisk();
 }
 function nameBank(b){
  popup(b?'重命名科目':'新建科目',`<label class="stack">科目名称<input class="field" required autofocus value="${esc(b?.subject||'')}"></label>
@@ -1124,13 +1491,25 @@ function nameBank(b){
   save();manage(b);
  };
 }
-let managerFilter;
+let managerFilter,managerOrigin;
+function managerBack(){
+ const {section,query,top}=managerOrigin;
+ if(section==='home'){
+  home();
+  $('.search input').value=query;
+  cards();
+ }else settings();
+ window.scrollTo(0,top);
+}
 function manage(b,retain=false){
+ if(!main.querySelector('#questions')){
+  const search=main.querySelector('.dashboard .search input');
+  managerOrigin={section:search?'home':'settings',query:search?.value,top:window.scrollY};
+ }
  active=b;
  if(!retain)managerFilter={query:'',kind:'',difficulty:''};
- page('设置',`<section class="stack narrow preferences">
- <div class="between"><button class="flat" data-act="settings">${icon('back')}设置</button>
- <button class="flat" data-act="home">返回题库</button></div>
+ page('科目管理',`<section class="stack narrow preferences">
+ <div class="between"><button class="flat" data-act="managerBack">${icon('back')}${managerOrigin.section==='home'?'返回题库':'返回设置'}</button></div>
  <div class="between wrap"><h1>${esc(b.subject)}${b.demo?' · 示例':''}</h1>${levelBadge(b)}</div>
  <div class="row wrap tools">
  <button data-act="rename">重命名</button>
@@ -1313,8 +1692,9 @@ function start(b){
  active=b;
  const state=progressFor(b);
  if(!b.draft){
-  if(!state.left.length||!state.available){levelDetails(db.banks.indexOf(b));return}
-  const pool=b.questions.filter(q=>!b.focus||b.focus===q.difficulty);
+  if(!state.left.length){levelDetails(db.banks.indexOf(b));return}
+  if(!state.available){manage(b);$('#focusLevel').focus();return}
+  const pool=b.questions.filter(q=>!state.focus||state.focus===q.difficulty);
   b.draft={pool,shuffle:db.settings.shuffle,questions:[],answers:[],order:[],queue:[],current:-1};
   drawQuestion(b.draft);
  }else{
@@ -1612,6 +1992,9 @@ function download(){
  setTimeout(()=>URL.revokeObjectURL(link.href),10000);
 }
 const actions={
+ analytics,subjectReport,
+ connect:()=>connectFolder(),reconnect:()=>connectFolder(true),
+ disconnect:()=>confirmAction('断开文件同步？','保留文件和浏览器中的数据，之后只更新浏览器存档。','断开',disconnectFolder),
  settings,level:levelDetails,newBank:()=>nameBank(null),rename:()=>nameBank(active),
  addQuestion:()=>questionEditor(-1),editQuestion:i=>questionEditor(i),
  deleteQuestion:i=>confirmAction('删除题目？','将删除题库中的第 '+(i+1)+' 题，已结算的记录与本次进度会保留。','删除',()=>{
@@ -1623,10 +2006,10 @@ const actions={
  restore:()=>$('#backupFile').click(),
  home,metrics,history:historyPage,import:showImport,prompt:()=>copy(promptText),
  close:()=>modal.close(),file:()=>modal.querySelector('input').click(),
- manage:i=>{active=db.banks[i];manage(active)},
+ managerBack,manage:i=>manage(db.banks[i]),
  reset:()=>confirmAction('放弃进度？','本次作答将被清除。','放弃',()=>{delete active.draft;save();manage(active,true)}),
  remove:()=>confirmAction('删除科目？',`将删除「${active.subject}」的题目和未提交的进度，已结算的记录会保留。`,'删除',()=>{
-  db.banks=db.banks.filter(b=>b!==active);save();settings();
+  db.banks=db.banks.filter(b=>b!==active);save();managerBack();
  }),
  start:i=>start(db.banks[i]),choose,unknown:()=>choose(-1),pause:pauseAdvance,resume:resumePractice,jump:move,prev:()=>move(active.draft.pos-1),next:()=>move(active.draft.pos+1),submit,
  result:i=>result(db.history[i]),copyResult:()=>copy(reportText(report)),download,
